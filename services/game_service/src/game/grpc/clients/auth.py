@@ -24,6 +24,6 @@ class AuthClient:
         response = await self.stub.VerifyUserWebSoket(VerifyUserWebSoketReq(refresh_token=refresh_token))
         return response
 
-    async def get_user(self, refresh_token: str):
-        response = await self.stub.GetUser(GetUserReq(refresh_token=refresh_token))
+    async def get_user(self, access_token: str):
+        response = await self.stub.GetUser(GetUserReq(access_token=access_token))
         return response

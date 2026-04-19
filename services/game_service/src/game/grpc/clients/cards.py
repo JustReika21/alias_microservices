@@ -5,8 +5,6 @@ import grpc.aio
 from cards_grpc.v1.cards_grpc_pb2 import GetRandomCardsReq
 from cards_grpc.v1.cards_grpc_pb2_grpc import CardsStub
 
-from google.protobuf.json_format import MessageToDict
-
 class CardsClient:
     def __init__(self, target: str):
         self.target = target
