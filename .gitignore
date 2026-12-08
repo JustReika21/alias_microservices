@@ -28,9 +28,10 @@ build/
 # ===============================
 # Environment variables
 # ===============================
-.env.dev
+.env
 .env.*
 !.env.example
+/apisix-dashboard/conf/conf.local.yaml
 
 # ===============================
 # Logs

@@ -79,7 +79,24 @@ cd alias_microservices
 
 2. Создайте файл `.env.dev` на основе `.env.example` и заполните необходимые переменные окружения.
 
-3. Запустите приложение:
+3. Создайте RSA-ключи для локального auth-сервиса. Для dev и prod используйте разные пары ключей. Для prod задайте путь к каталогу с ключами через `AUTH_JWT_CERTS_DIR` в `.env.prod`.
+
+```bash
+(
+  umask 077
+  mkdir -p certs
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out certs/jwt-private.pem &&
+  openssl pkey -in certs/jwt-private.pem -pubout -out certs/jwt-public.pem
+)
+```
+
+4. Скопируйте шаблон APISIX Dashboard и заполните `authentication.secret` и `authentication.users[0].password` разными значениями, например сгенерированными двумя вызовами `openssl rand -hex 32`.
+
+```bash
+cp apisix-dashboard/conf/conf.example.yaml apisix-dashboard/conf/conf.local.yaml
+```
+
+5. Запустите приложение:
 
 ```bash
 docker compose \
@@ -89,7 +106,7 @@ docker compose \
   --env-file .env.dev \
   up --build
 ```
-4. После запуска и инициализации всех сервисов приложение будет доступно по адресу: http://localhost:5173.
+6. После запуска и инициализации всех сервисов приложение будет доступно по адресу `http://localhost:5173`.
 
 ## API
 

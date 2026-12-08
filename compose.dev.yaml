@@ -12,7 +12,12 @@ services:
     ports:
       - "9000:9000"
     volumes:
-      - ./apisix-dashboard/conf/conf.yaml:/usr/local/apisix-dashboard/conf/conf.yaml
+      - type: bind
+        source: ./apisix-dashboard/conf/conf.local.yaml
+        target: /usr/local/apisix-dashboard/conf/conf.yaml
+        read_only: true
+        bind:
+          create_host_path: false
     depends_on:
       - etcd
 

@@ -38,6 +38,7 @@ docker-compose.yml
 # Local env files (usually secret)
 .env
 .env.*
+src/auth/certs/
 
 # Build artifacts
 dist/

@@ -105,7 +105,6 @@ class PackService:
         )
         return response
 
-
     async def delete_pack(self, pack_id: int):
         try:
             pack_id = await self.pack_repository.delete_pack(pack_id)

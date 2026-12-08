@@ -1,0 +1,35 @@
+conf:
+  listen:
+    host: 0.0.0.0
+    port: 9000
+
+  allow_list:
+    - 127.0.0.1/32
+    - 172.16.0.0/12
+    - 10.0.0.0/8
+    - 0.0.0.0/0
+
+  etcd:
+    endpoints:
+      - "http://etcd:2379"
+
+    mtls:
+      key_file: ""
+      cert_file: ""
+      ca_file: ""
+
+authentication:
+  secret: "REPLACE_WITH_RANDOM_SECRET"
+  expire_time: 3600
+
+  users:
+    - username: admin
+      password: "REPLACE_WITH_RANDOM_PASSWORD"
+
+plugins:
+  - forward-auth
+  - limit-req
+  - limit-count
+  - ip-restriction
+  - prometheus
+  - cors

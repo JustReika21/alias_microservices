@@ -106,6 +106,11 @@ services:
       context: services/auth_service
     depends_on:
       - auth-db
+    secrets:
+      - source: jwt-private
+        target: /app/src/auth/certs/jwt-private.pem
+      - source: jwt-public
+        target: /app/src/auth/certs/jwt-public.pem
 
   game-redis:
     image: redis:8.6.1
@@ -113,6 +118,12 @@ services:
       --requirepass ${REDIS_PASSWORD}
     volumes:
       - game_redis_data:/data
+
+secrets:
+  jwt-private:
+    file: ${AUTH_JWT_CERTS_DIR:-./certs}/jwt-private.pem
+  jwt-public:
+    file: ${AUTH_JWT_CERTS_DIR:-./certs}/jwt-public.pem
 
 volumes:
   etcd_data:
